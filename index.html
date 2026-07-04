@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Grisell:) 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffd3e8 100%);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            color: #4a4a4a;
+            overflow-x: hidden; 
+            overflow-y: auto;   
+            position: relative;
+        }
+
+        .background-hearts {
+            position: fixed; 
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+            display: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 22px;
+            color: rgba(255, 71, 87, 0.25);
+            animation: floatUp 6s linear infinite;
+        }
+
+        .welcome-screen {
+            text-align: center;
+            z-index: 20;
+            transition: all 0.8s ease;
+        }
+
+        .envelope-btn {
+            background: white;
+            border: 2px solid #e84393;
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            color: #e84393;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(232, 67, 147, 0.3);
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .envelope-btn:hover {
+            transform: scale(1.05);
+            background: #e84393;
+            color: white;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 25px; 
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.25);
+            text-align: center;
+            max-width: 420px;
+            width: 85%;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 192, 203, 0.6);
+            z-index: 10;
+            display: none;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-sizing: border-box; 
+        }
+
+        .card.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .heart-crown { font-size: 4rem; margin-bottom: 5px; }
+        h1 { color: #d63031; font-size: 2rem; margin-bottom: 5px; font-family: 'Georgia', serif; }
+        .subtitle { color: #e84393; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; letter-spacing: 1px; }
+        
+        p { 
+            font-size: 1rem; 
+            line-height: 1.5; 
+            color: #5d5d5d; 
+            margin-top: 10px;
+            margin-bottom: 10px;
+            word-wrap: break-word; 
+        }
+        
+        .love-note {
+            font-style: italic;
+            border-left: 3px solid #ff7675;
+            padding-left: 15px;
+            text-align: left;
+            margin: 20px 0;
+            color: #636e72;
+            font-size: 0.95rem;
+        }
+
+        .audio-player-box {
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-screen" id="welcome">
+        <p style="font-size: 1.2rem; margin-bottom: 20px; font-weight: 500;">Tienes una carta de cumpleaños pendiente...</p>
+        <button class="envelope-btn" onclick="openCard()">Abrir Carta ✉️💝</button>
+    </div>
+
+    <div class="background-hearts" id="hearts-layer">
+        <div class="heart" style="left: 10%; animation-delay: 0s; animation-duration: 7s;">❤️</div>
+        <div class="heart" style="left: 25%; animation-delay: 2s; animation-duration: 6s;">💖</div>
+        <div class="heart" style="left: 55%; animation-delay: 1s; animation-duration: 8s;">✨</div>
+        <div class="heart" style="left: 70%; animation-delay: 4s; animation-duration: 5s;">❤️</div>
+        <div class="heart" style="left: 85%; animation-delay: 3s; animation-duration: 7s;">💕</div>
+    </div>
+
+    <div class="card" id="birthday-card">
+        <div class="heart-crown">👑💝</div>
+        <h1>¡Feliz Cumpleaños amorcito!</h1>
+        <div class="subtitle">PARA MI NOVIA HERMOSA</div>
+        
+        <p>Hoy celebro tu vida y lo increíblemente afortunado que soy de tenerte a mi lado. Gracias por llenar mis días de luz, de un amor tan bonito.</p>
+        <p>Para recordarte que te amo y que sepas lo mucho que te amo y cuanto pienso en ti💘💘💘💘💘💘💘💘💘💘💘💘💘</p>
+        <p>te amooooooooo, ya te dije que te amo? bueno no importa, te lo dire una y mil veces, todas las veces que sean necesarias💘💘💘💘💘🩷💕💓💖💝</p>
+        <p>No necesito tocarte para sentirte, porque hay presencias que se sienten en el pecho, y tú habitas en el lugar mas honesto del mio</p>
+        
+        <div class="love-note">
+            "Que este nuevo año te traiga infinitas razones para sonreír. Prometo estar ahí para celebrar cada una de ellas contigo."
+        </div>
+
+        <p><strong>Te amo con todo mi corazón 🩷💕💓💖💕💝</strong></p>
+        <p><strong>Con amor Aaron:)</strong>
+
+        <div class="audio-player-box" id="music-box">
+            <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">🎵 Escuchando tu canción favorita</p>
+            <audio id="bg-audio" loop controls style="width: 100%; height: 30px;">
+                <source src="musica.mpeg" type="audio/mpeg">
+                Tu navegador no soporta audio local.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            document.getElementById("welcome").style.display = "none";
+            
+            var card = document.getElementById("birthday-card");
+            card.style.display = "block";
+            setTimeout(function() { card.classList.add("active"); }, 50);
+            document.getElementById("hearts-layer").style.display = "block";
+    
+            document.getElementById("music-box").style.display = "block";
+            var audio = document.getElementById("bg-audio");
+            audio.play().catch(function(error) {
+                console.log("El navegador requirió una acción manual para reproducir.");
+            });
+        }
+    </script>
+
+</body>
+</html>
